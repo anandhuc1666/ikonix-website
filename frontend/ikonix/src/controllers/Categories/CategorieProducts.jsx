@@ -97,6 +97,25 @@ const getBrandName = (product) => {
 // GET PRODUCT PRICE
 // ==========================================
 
+const getModelNumber = (product) => {
+  if (typeof product.modelNumber === "string") {
+    return product.modelNumber;
+  }
+  if (typeof product.model === "string") {
+    return product.model;
+  }
+  return (
+    product.model?.modelNumber ??
+    product.model?.name ??
+    product.modelNumber ??
+    ""
+  );
+};
+
+const getStackNumber = (product) => {
+  return Number(product.stock ?? product.stackNumber ?? 0);
+};
+
 const getProductPrice = (product) =>
   product.price ?? product.productPrice ?? product.salePrice ?? null;
 
@@ -137,12 +156,29 @@ const ProductCard = ({ product, onSelect }) => {
       {/* Details */}
       <div className="p-4 flex flex-col items-start justify-between gap-1">
         <p className="text-xs font-semibold uppercase text-orange-600">
-          {getCategoryName(product)}
+          {getBrandName(product)}
         </p>
 
         <h3 className="mt-2 line-clamp-2 min-h-10 text-sm font-bold text-gray-800 ">
           {getProductName(product)}
         </h3>
+        <p className="mt-1 truncate text-[10px] text-gray-500 sm:text-xs">
+          <span className="font-semibold">Model:</span>{" "}
+          {getModelNumber(product)}
+        </p>
+        <div className="mt-2">
+          {getStackNumber(product) > 0 ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-[10px] font-semibold text-green-700 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+              In Stock
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-semibold text-red-600 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+              Out of Stock
+            </span>
+          )}
+        </div>
 
         {price !== null && price !== undefined && (
           <p className="mt-3 font-bold text-gray-900">
@@ -150,8 +186,10 @@ const ProductCard = ({ product, onSelect }) => {
           </p>
         )}
 
-        <span className="mt-3 w-full rounded-md border border-[#e85d04] px-2 py-2 text-center text-[10px] font-medium text-[#e85d04]
-          transition group-hover:bg-[#e85d04] group-hover:text-white sm:text-xs">
+        <span
+          className="mt-3 w-full rounded-md border border-[#e85d04] px-2 py-2 text-center text-[10px] font-medium text-[#e85d04]
+          transition group-hover:bg-[#e85d04] group-hover:text-white sm:text-xs"
+        >
           View Details
         </span>
       </div>
@@ -422,7 +460,7 @@ function CategorieProducts() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-1 lg:grid-cols-4 xl:grid-cols-5">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product._id}
@@ -434,98 +472,112 @@ function CategorieProducts() {
         )}
       </section>
 
-    
-{/* RECOMMENDED PRODUCTS */}
-{recommendedProducts.length > 0 && (
-  <section className="border-t border-gray-100 bg-gray-50 px-4 py-10 sm:px-6 lg:px-8">
-    <div className="mx-auto max-w-7xl">
-
-      {/* SECTION HEADER */}
-      <div className="mb-6">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-orange-600">
-          Discover More
-        </p>
-
-        <h2 className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
-          You May Also Like
-        </h2>
-
-        <p className="mt-1 text-xs text-gray-500">
-          Explore more instruments and products from IKONIX.
-        </p>
-      </div>
-
-      {/* PRODUCT GRID */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-
-        {recommendedProducts.map((product) => (
-          <button
-            key={product._id}
-            type="button"
-            onClick={() => setSelectedProduct(product)}
-            className="group min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-md"
-          >
-
-            {/* PRODUCT IMAGE */}
-            <div className="flex aspect-square items-center justify-center overflow-hidden bg-white p-3">
-              {getProductImage(product) ? (
-                <img
-                  src={getProductImage(product)}
-                  alt={getProductName(product)}
-                  loading="lazy"
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-              ) : (
-                <Package size={35} className="text-gray-300" />
-              )}
-            </div>
-
-            {/* PRODUCT DETAILS */}
-            <div className="p-3">
-
-              {/* BRAND */}
-              <p className="truncate text-[10px] font-bold uppercase tracking-wide text-orange-600 sm:text-xs">
-                {getBrandName(product)}
+      {/* RECOMMENDED PRODUCTS */}
+      {recommendedProducts.length > 0 && (
+        <section className="border-t border-gray-100 bg-gray-50 px-4 py-10 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            {/* SECTION HEADER */}
+            <div className="mb-6">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-orange-600">
+                Discover More
               </p>
 
-              {/* PRODUCT NAME */}
-              <h3 className="mt-1 line-clamp-2 min-h-9 text-xs font-semibold leading-5 text-gray-800 sm:text-sm">
-                {getProductName(product)}
-              </h3>
+              <h2 className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                You May Also Like
+              </h2>
 
-              {/* CATEGORY */}
-              <p className="mt-2 truncate text-[10px] text-gray-500 sm:text-xs">
-                Category:{" "}
-                <span className="font-medium text-gray-700">
-                  {getCategoryName(product) || "Other"}
-                </span>
+              <p className="mt-1 text-xs text-gray-500">
+                Explore more instruments and products from IKONIX.
               </p>
-
-              {/* PRICE */}
-              {getProductPrice(product) !== null &&
-                getProductPrice(product) !== undefined && (
-                  <p className="mt-2 text-sm font-bold text-gray-900">
-                    ₹{Number(
-                      getProductPrice(product)
-                    ).toLocaleString("en-IN")}
-                  </p>
-                )}
-
-              {/* VIEW DETAILS */}
-              <div className="mt-3 w-full rounded-md border border-[#e85d04] px-2 py-2 text-center text-[10px] font-medium text-[#e85d04]
-          transition group-hover:bg-[#e85d04] group-hover:text-white sm:text-xs">
-                View Details
-              </div>
-
             </div>
-          </button>
-        ))}
 
-      </div>
-    </div>
-  </section>
-)}
+            {/* PRODUCT GRID */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              {recommendedProducts.map((product) => (
+                <button
+                  key={product._id}
+                  type="button"
+                  onClick={() => setSelectedProduct(product)}
+                  className="group min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-md"
+                >
+                  {/* PRODUCT IMAGE */}
+                  <div className="flex aspect-square items-center justify-center overflow-hidden bg-white p-3">
+                    {getProductImage(product) ? (
+                      <img
+                        src={getProductImage(product)}
+                        alt={getProductName(product)}
+                        loading="lazy"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <Package size={35} className="text-gray-300" />
+                    )}
+                  </div>
 
+                  {/* PRODUCT DETAILS */}
+                  <div className="p-3">
+                    {/* BRAND */}
+                    <p className="truncate text-[10px] font-bold uppercase tracking-wide text-orange-600 sm:text-xs">
+                      {getBrandName(product)}
+                    </p>
+
+                    {/* PRODUCT NAME */}
+                    <h3 className="mt-1 line-clamp-2 min-h-9 text-xs font-semibold leading-5 text-gray-800 sm:text-sm">
+                      {getProductName(product)}
+                    </h3>
+                    <h3>
+                      {getModelNumber(product) && (
+                        <p className="text-[10px] text-gray-500 sm:text-xs">
+                          Model: {getModelNumber(product)}
+                        </p>
+                      )}
+                    </h3>
+
+                    {/* CATEGORY */}
+                    <p className="mt-2 truncate text-[10px] text-gray-500 sm:text-xs">
+                      Category:{" "}
+                      <span className="font-medium text-gray-700">
+                        {getCategoryName(product) || "Other"}
+                      </span>
+                    </p>
+                    <p>
+                      {getStackNumber(product) > 0 ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-[10px] font-semibold text-green-700 sm:text-xs">
+                          <span className="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                          In Stock
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-semibold text-red-600 sm:text-xs">
+                          <span className="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                          Out of Stock
+                        </span>
+                      )}
+                    </p>
+                    {/* PRICE */}
+                    {getProductPrice(product) !== null &&
+                      getProductPrice(product) !== undefined && (
+                        <p className="mt-2 text-sm font-bold text-gray-900">
+                          ₹
+                          {Number(getProductPrice(product)).toLocaleString(
+                            "en-IN",
+                          )}
+                        </p>
+                      )}
+
+                    {/* VIEW DETAILS */}
+                    <div
+                      className="mt-3 w-full rounded-md border border-[#e85d04] px-2 py-2 text-center text-[10px] font-medium text-[#e85d04]
+          transition group-hover:bg-[#e85d04] group-hover:text-white sm:text-xs"
+                    >
+                      View Details
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* =====================================
           PRODUCT GLASS POPUP
@@ -623,7 +675,7 @@ function CategorieProducts() {
                 {/* ADDITIONAL INFORMATION */}
                 <div className="mb-7 rounded-xl border border-gray-100 bg-white/70 p-4">
                   <p className="text-sm text-gray-600 overflow-y-scroll max-h-32">
-                   {selectedProduct.productDescription}
+                    {selectedProduct.productDescription}
                   </p>
                 </div>
 
@@ -647,7 +699,7 @@ Thank you.`,
                    text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-700"
                 >
                   <icon name="mail" size="lg" />
-                 <span className="text-2xl">📧</span> Send Product Enquiry
+                  <span className="text-2xl">📧</span> Send Product Enquiry
                 </a>
               </div>
             </div>

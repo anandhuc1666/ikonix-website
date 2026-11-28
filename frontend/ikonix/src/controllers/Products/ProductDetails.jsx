@@ -16,8 +16,8 @@ import { FaWhatsapp } from "react-icons/fa";
 function ProductDetails() {
   const colorCode = "#e85d04";
 
-  // const API_BASE_URL = "http://localhost:5000/api";
-  const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api";
+  const API_BASE_URL = "http://localhost:5000/api";
+  // const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api";
 
   const { id } = useParams();
 
@@ -506,7 +506,6 @@ function ProductDetails() {
                           items-center
                           justify-center
                           p-1
-                          bg-gray-200
                           ${
                             selectedImage === image
                               ? "border-[#e85d04]"
@@ -592,9 +591,11 @@ function ProductDetails() {
               >
                 {/* BRAND */}
                 {product.brandName && (
-                  <div className="flex items-center gap-3 text-sm">
+                  <div className="flex items-center gap-2 text-sm">
                     <span className="font-bold text-black">Brand:</span>
-
+                   <div className="
+                   sm:flex sm:ml-20
+                   ">
                     {(() => {
                       const matchedBrand = Brand.find(
                         (brand) =>
@@ -620,6 +621,8 @@ function ProductDetails() {
                         <span className="text-red-500">Brand not found</span>
                       );
                     })()}
+                   </div>
+                    
                   </div>
                 )}
 
@@ -778,7 +781,8 @@ Please share more details and pricing.
 
 Thank you.`,
                   )}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#e85d04] px-6 py-3 text-xs font-medium text-white transition hover:bg-orange-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#e85d04] px-6 py-3 text-xs font-medium
+                   text-white transition hover:bg-orange-700"
                 >
                   <Mail size={17} />
                   Send Product Enquiry

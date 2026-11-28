@@ -450,7 +450,7 @@ export default function ProductsPage() {
         </section>
       )}
 
-      <div className="mx-auto max-w-[1400px] px-5 py-7 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-10">
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl">
@@ -496,7 +496,7 @@ export default function ProductsPage() {
                 </button>
               </div>
             )}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4 bg-gray-50">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5 bg-gray-50">
               {loading
                 ? Array.from({ length: 8 }, (_, i) => (
                     <ProductSkeleton key={i} />

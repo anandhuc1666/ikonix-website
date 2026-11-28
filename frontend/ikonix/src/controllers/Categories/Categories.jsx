@@ -145,37 +145,6 @@ function Categories() {
                   </div>
                 ))}
               </div>
-
-              {/* dublication of the first set to make the loop smooth */}
-
-              <div className="flex shrink-0">
-                {Brand.map((brand) => (
-                  <div
-                    key={brand._id}
-                    className="w-[200px] h-16 shadow-sm mx-2 rounded-lg flex items-center justify-center bg-white"
-                  >
-                    <img
-                      src={brand.Image}
-                      alt={brand.brandName}
-                      className="max-h-[90%] max-w-[90%] object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="flex shrink-0">
-                {Brand.map((brand) => (
-                  <div
-                    key={brand._id}
-                    className="w-[200px] h-16 shadow-sm mx-2 rounded-lg flex items-center justify-center bg-white"
-                  >
-                    <img
-                      src={brand.Image}
-                      alt={brand.brandName}
-                      className="max-h-[90%] max-w-[90%] object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>

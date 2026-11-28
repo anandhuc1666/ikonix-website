@@ -211,7 +211,7 @@ const Navigation = () => {
           <FaJediOrder className="text-2xl" />
 
           <span>
-            Orders
+            Ads Orders
           </span>
         </NavLink>
 
