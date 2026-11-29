@@ -177,7 +177,7 @@ function Categories() {
             <p className="mt-4 text-sm text-gray-500">Loading categories...</p>
           </div>
         ) : filteredCategories.length === 0 ? (
-          <div className="py-24 text-center">
+          <div className="py-25 text-center">
             <Layers size={45} className="mx-auto text-gray-300" />
 
             <h3 className="mt-4 text-lg font-semibold text-gray-800">
@@ -214,7 +214,7 @@ function Categories() {
                       key={category._id}
                       type="button"
                       onClick={() => handleCategoryClick(category)}
-                      className="group  overflow-hidden rounded-xl border flex flex-col border-gray-100 bg-white
+                      className="group overflow-hidden rounded-xl border flex flex-col justify-between border-gray-100 bg-white
                        text-left transition duration-300
                        hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg"
                     >
@@ -232,8 +232,8 @@ function Categories() {
                           </div>
                         )}
                       </div>
-                      <div className="p-3 sm:p-4 w-full flex flex-col items-center justify-center gap-2">
-                        <h3 className="line-clamp-2 text-sm font-bold text-gray-900 transition sm:text-base">
+                      <div className="flex flex-col justify-between p-2 items-center sm:gap-3 gap-2">
+                        <h3 className="line-clamp-2 text-sm font-bold text-gray-900 transition sm:text-base max-w-full  overflow-hidden">
                           {category.category}
                         </h3>
                         <span

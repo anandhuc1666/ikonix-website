@@ -247,7 +247,7 @@ export default function ProductsPage() {
     <button
       type="button"
       onClick={() => toggleSection(key)}
-      className="flex w-full items-center justify-between py-2 text-left text-sm font-semibold text-gray-800"
+      className="flex w-full items-center justify-between py-2 text-left text-[18px] font-extrabold text-[#e85d04]"
     >
       {label}
       <ChevronDown
@@ -273,9 +273,9 @@ export default function ProductsPage() {
   );
 
   const sidebar = (
-    <aside className="max-h-[calc(100vh-7rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white p-4">
+    <aside className="max-h-[calc(100vh-7rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 mt-5">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-sm font-semibold">Filter Products</h2>
+        <h2 className="text-sm font-extrabold">Filter Products</h2>
         <button
           type="button"
           onClick={clearFilters}
@@ -556,12 +556,14 @@ export default function ProductsPage() {
                         <p
                           className={`mt-1 flex items-center gap-1 text-[10px] sm:text-xs ${Number(product.stock) > 0 ? "text-green-600" : "text-red-500"}`}
                         >
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${Number(product.stock) > 0 ? "bg-green-500" : "bg-orange-500"}`}
-                          />
-                          {Number(product.stock) > 0
-                            ? "In Stock"
-                            : "Direct Enquiry"}
+                          <span className="flex items-center gap-1 px-2 py-1 bg-green-100/60 rounded-full">
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${Number(product.stock) > 0 ? "bg-green-500" : "bg-orange-500"}`}
+                            />
+                            {Number(product.stock) > 0
+                              ? "In Stock"
+                              : "Direct Enquiry"}
+                          </span>
                         </p>
                         <div
                           className="mt-3 rounded-md border border-[#e85d04] px-2 py-2 text-center text-[10px] font-medium text-[#e85d04]

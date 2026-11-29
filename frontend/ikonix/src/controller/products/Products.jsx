@@ -13,7 +13,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api";
-
+// const API_BASE_URL = "http://localhost:5000/api";
 const Products = () => {
   const navigate = useNavigate();
 
@@ -65,7 +65,7 @@ const Products = () => {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       console.log("Products Response:", response.data);
@@ -88,14 +88,11 @@ const Products = () => {
     try {
       const token = getToken();
 
-      const response = await axios.get(
-        `${API_BASE_URL}/brands/getAllBrands`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await axios.get(`${API_BASE_URL}/brands/getAllBrands`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       console.log("Brands Response:", response.data);
 
@@ -228,21 +225,11 @@ const Products = () => {
 
     const backendBrands = brands
       .map((brand) => {
-        return (
-          brand.brandName ||
-          brand.BrandName ||
-          brand.name ||
-          ""
-        );
+        return brand.brandName || brand.BrandName || brand.name || "";
       })
       .filter(Boolean);
 
-    return [
-      ...new Set([
-        ...backendBrands,
-        ...productBrands,
-      ]),
-    ];
+    return [...new Set([...backendBrands, ...productBrands])];
   }, [products, brands]);
 
   // --------------------------------------------------
@@ -253,17 +240,13 @@ const Products = () => {
     const searchValue = search.toLowerCase().trim();
 
     return products.filter((product) => {
-      const productName =
-        product?.productName?.toLowerCase() || "";
+      const productName = product?.productName?.toLowerCase() || "";
 
-      const modelNumber =
-        product?.modelNumber?.toLowerCase() || "";
+      const modelNumber = product?.modelNumber?.toLowerCase() || "";
 
-      const brand =
-        getBrandName(product).toLowerCase();
+      const brand = getBrandName(product).toLowerCase();
 
-      const category =
-        getCategoryName(product).toLowerCase();
+      const category = getCategoryName(product).toLowerCase();
 
       const matchesSearch =
         !searchValue ||
@@ -280,35 +263,21 @@ const Products = () => {
         selectedBrand === "All Brands" ||
         getBrandName(product) === selectedBrand;
 
-      return (
-        matchesSearch &&
-        matchesCategory &&
-        matchesBrand
-      );
+      return matchesSearch && matchesCategory && matchesBrand;
     });
-  }, [
-    products,
-    search,
-    selectedCategory,
-    selectedBrand,
-  ]);
+  }, [products, search, selectedCategory, selectedBrand]);
 
   // --------------------------------------------------
   // PAGINATION
   // --------------------------------------------------
 
-  const totalPages = Math.ceil(
-    filteredProducts.length / productsPerPage
-  );
+  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
-  const startIndex =
-    (currentPage - 1) * productsPerPage;
+  const startIndex = (currentPage - 1) * productsPerPage;
 
-  const endIndex =
-    startIndex + productsPerPage;
+  const endIndex = startIndex + productsPerPage;
 
-  const currentProducts =
-    filteredProducts.slice(startIndex, endIndex);
+  const currentProducts = filteredProducts.slice(startIndex, endIndex);
 
   // --------------------------------------------------
   // CHANGE FILTER
@@ -364,24 +333,16 @@ const Products = () => {
 
       const token = getToken();
 
-      const id =
-        deleteProduct._id ||
-        deleteProduct.id;
+      const id = deleteProduct._id || deleteProduct.id;
 
-      await axios.delete(
-        `${API_BASE_URL}/products/deleteproduct/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await axios.delete(`${API_BASE_URL}/products/deleteproduct/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setProducts((prevProducts) =>
-        prevProducts.filter(
-          (product) =>
-            (product._id || product.id) !== id
-        )
+        prevProducts.filter((product) => (product._id || product.id) !== id),
       );
 
       setDeleteProduct(null);
@@ -390,10 +351,7 @@ const Products = () => {
     } catch (error) {
       console.error("Delete Product Error:", error);
 
-      alert(
-        error?.response?.data?.message ||
-          "Failed to delete product"
-      );
+      alert(error?.response?.data?.message || "Failed to delete product");
     } finally {
       setDeleting(false);
     }
@@ -414,60 +372,56 @@ const Products = () => {
   // PAGE BUTTONS
   // --------------------------------------------------
 
-const renderPagination = () => {
-  if (totalPages <= 1) return null;
+  const renderPagination = () => {
+    if (totalPages <= 1) return null;
 
-  const pages = new Set([1, totalPages]);
+    const pages = new Set([1, totalPages]);
 
-  for (
-    let page = currentPage - 1;
-    page <= currentPage + 1;
-    page++
-  ) {
-    if (page >= 1 && page <= totalPages) {
-      pages.add(page);
-    }
-  }
-
-  const sortedPages = [...pages].sort((a, b) => a - b);
-  const visiblePages = [];
-
-  sortedPages.forEach((page, index) => {
-    if (index > 0) {
-      const previous = sortedPages[index - 1];
-      const difference = page - previous;
-
-      if (difference === 2) {
-        visiblePages.push(previous + 1);
-      } else if (difference > 2) {
-        visiblePages.push(`ellipsis-${page}`);
+    for (let page = currentPage - 1; page <= currentPage + 1; page++) {
+      if (page >= 1 && page <= totalPages) {
+        pages.add(page);
       }
     }
 
-    visiblePages.push(page);
-  });
+    const sortedPages = [...pages].sort((a, b) => a - b);
+    const visiblePages = [];
 
-  return visiblePages.map((page) =>
-    typeof page === "string" ? (
-      <span key={page} className="px-1 text-gray-400">
-        ...
-      </span>
-    ) : (
-      <button
-        key={page}
-        type="button"
-        onClick={() => setCurrentPage(page)}
-        className={
-          currentPage === page
-            ? "h-9 min-w-9 rounded-lg bg-orange-500 px-2 text-white"
-            : "h-9 min-w-9 rounded-lg border border-gray-200 bg-white px-2 text-gray-600"
+    sortedPages.forEach((page, index) => {
+      if (index > 0) {
+        const previous = sortedPages[index - 1];
+        const difference = page - previous;
+
+        if (difference === 2) {
+          visiblePages.push(previous + 1);
+        } else if (difference > 2) {
+          visiblePages.push(`ellipsis-${page}`);
         }
-      >
-        {page}
-      </button>
-    )
-  );
-};
+      }
+
+      visiblePages.push(page);
+    });
+
+    return visiblePages.map((page) =>
+      typeof page === "string" ? (
+        <span key={page} className="px-1 text-gray-400">
+          ...
+        </span>
+      ) : (
+        <button
+          key={page}
+          type="button"
+          onClick={() => setCurrentPage(page)}
+          className={
+            currentPage === page
+              ? "h-9 min-w-9 rounded-lg bg-orange-500 px-2 text-white"
+              : "h-9 min-w-9 rounded-lg border border-gray-200 bg-white px-2 text-gray-600"
+          }
+        >
+          {page}
+        </button>
+      ),
+    );
+  };
 
   // --------------------------------------------------
   // RENDER
@@ -507,7 +461,6 @@ const renderPagination = () => {
           "
         >
           <Plus size={18} />
-
           Add Product
         </button>
       </div>
@@ -605,11 +558,7 @@ const renderPagination = () => {
                     size={16}
                     className={`
                       transition-transform
-                      ${
-                        categoryOpen
-                          ? "rotate-180"
-                          : ""
-                      }
+                      ${categoryOpen ? "rotate-180" : ""}
                     `}
                   />
                 </button>
@@ -617,11 +566,7 @@ const renderPagination = () => {
                 {categoryOpen && (
                   <div className="absolute right-0 top-12 z-50 w-52 bg-white border border-gray-200 rounded-xl shadow-xl py-2">
                     <button
-                      onClick={() =>
-                        handleCategoryChange(
-                          "All Products"
-                        )
-                      }
+                      onClick={() => handleCategoryChange("All Products")}
                       className="
                         w-full
                         text-left
@@ -634,16 +579,11 @@ const renderPagination = () => {
                       All Products
                     </button>
 
-                    {categoryList.map(
-                      (category, index) => (
-                        <button
-                          key={index}
-                          onClick={() =>
-                            handleCategoryChange(
-                              category
-                            )
-                          }
-                          className="
+                    {categoryList.map((category, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleCategoryChange(category)}
+                        className="
                             w-full
                             text-left
                             px-4
@@ -651,11 +591,10 @@ const renderPagination = () => {
                             text-sm
                             hover:bg-orange-50
                           "
-                        >
-                          {category}
-                        </button>
-                      )
-                    )}
+                      >
+                        {category}
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
@@ -684,19 +623,13 @@ const renderPagination = () => {
                     hover:bg-orange-50
                   "
                 >
-                  <span className="truncate max-w-[90px]">
-                    {selectedBrand}
-                  </span>
+                  <span className="truncate max-w-[90px]">{selectedBrand}</span>
 
                   <ChevronDown
                     size={16}
                     className={`
                       transition-transform
-                      ${
-                        brandOpen
-                          ? "rotate-180"
-                          : ""
-                      }
+                      ${brandOpen ? "rotate-180" : ""}
                     `}
                   />
                 </button>
@@ -704,11 +637,7 @@ const renderPagination = () => {
                 {brandOpen && (
                   <div className="absolute right-0 top-12 z-50 w-52 bg-white border border-gray-200 rounded-xl shadow-xl py-2">
                     <button
-                      onClick={() =>
-                        handleBrandChange(
-                          "All Brands"
-                        )
-                      }
+                      onClick={() => handleBrandChange("All Brands")}
                       className="
                         w-full
                         text-left
@@ -721,16 +650,11 @@ const renderPagination = () => {
                       All Brands
                     </button>
 
-                    {brandList.map(
-                      (brand, index) => (
-                        <button
-                          key={index}
-                          onClick={() =>
-                            handleBrandChange(
-                              brand
-                            )
-                          }
-                          className="
+                    {brandList.map((brand, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleBrandChange(brand)}
+                        className="
                             w-full
                             text-left
                             px-4
@@ -738,11 +662,10 @@ const renderPagination = () => {
                             text-sm
                             hover:bg-orange-50
                           "
-                        >
-                          {brand}
-                        </button>
-                      )
-                    )}
+                      >
+                        {brand}
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
@@ -798,137 +721,119 @@ const renderPagination = () => {
               {/* LOADING */}
               {loading && (
                 <>
-                  {Array.from({ length: 6 }).map(
-                    (_, index) => (
-                      <tr
-                        key={index}
-                        className="border-b border-gray-100"
-                      >
-                        <td className="px-5 py-5">
-                          <div className="h-3 w-4 bg-gray-200 rounded animate-pulse" />
-                        </td>
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <tr key={index} className="border-b border-gray-100">
+                      <td className="px-5 py-5">
+                        <div className="h-3 w-4 bg-gray-200 rounded animate-pulse" />
+                      </td>
 
-                        <td className="px-5 py-5">
-                          <div className="flex items-center gap-3">
-                            <div className="w-11 h-11 bg-gray-200 rounded-lg animate-pulse" />
+                      <td className="px-5 py-5">
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 bg-gray-200 rounded-lg animate-pulse" />
 
-                            <div>
-                              <div className="h-3 w-40 bg-gray-200 rounded animate-pulse" />
+                          <div>
+                            <div className="h-3 w-40 bg-gray-200 rounded animate-pulse" />
 
-                              <div className="h-2 w-24 bg-gray-200 rounded mt-2 animate-pulse" />
-                            </div>
+                            <div className="h-2 w-24 bg-gray-200 rounded mt-2 animate-pulse" />
                           </div>
-                        </td>
+                        </div>
+                      </td>
 
-                        <td className="px-5 py-5">
-                          <div className="h-3 w-24 bg-gray-200 rounded animate-pulse" />
-                        </td>
+                      <td className="px-5 py-5">
+                        <div className="h-3 w-24 bg-gray-200 rounded animate-pulse" />
+                      </td>
 
-                        <td className="px-5 py-5">
-                          <div className="h-3 w-16 bg-gray-200 rounded animate-pulse" />
-                        </td>
+                      <td className="px-5 py-5">
+                        <div className="h-3 w-16 bg-gray-200 rounded animate-pulse" />
+                      </td>
 
-                        <td className="px-5 py-5">
-                          <div className="h-3 w-16 bg-gray-200 rounded animate-pulse" />
-                        </td>
+                      <td className="px-5 py-5">
+                        <div className="h-3 w-16 bg-gray-200 rounded animate-pulse" />
+                      </td>
 
-                        <td className="px-5 py-5">
-                          <div className="h-3 w-10 bg-gray-200 rounded animate-pulse" />
-                        </td>
+                      <td className="px-5 py-5">
+                        <div className="h-3 w-10 bg-gray-200 rounded animate-pulse" />
+                      </td>
 
-                        <td className="px-5 py-5">
-                          <div className="h-6 w-16 bg-gray-200 rounded animate-pulse" />
-                        </td>
+                      <td className="px-5 py-5">
+                        <div className="h-6 w-16 bg-gray-200 rounded animate-pulse" />
+                      </td>
 
-                        <td className="px-5 py-5">
-                          <div className="flex justify-center gap-2">
-                            <div className="h-8 w-8 bg-gray-200 rounded animate-pulse" />
-                            <div className="h-8 w-8 bg-gray-200 rounded animate-pulse" />
-                          </div>
-                        </td>
-                      </tr>
-                    )
-                  )}
+                      <td className="px-5 py-5">
+                        <div className="flex justify-center gap-2">
+                          <div className="h-8 w-8 bg-gray-200 rounded animate-pulse" />
+                          <div className="h-8 w-8 bg-gray-200 rounded animate-pulse" />
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
                 </>
               )}
 
               {/* EMPTY */}
-              {!loading &&
-                currentProducts.length === 0 && (
-                  <tr>
-                    <td
-                      colSpan="8"
-                      className="py-20 text-center"
-                    >
-                      <div className="flex flex-col items-center justify-center">
-                        <div className="w-16 h-16 rounded-full bg-orange-50 flex items-center justify-center mb-4">
-                          <PackageOpen
-                            size={30}
-                            className="text-orange-500"
-                          />
-                        </div>
+              {!loading && currentProducts.length === 0 && (
+                <tr>
+                  <td colSpan="8" className="py-20 text-center">
+                    <div className="flex flex-col items-center justify-center">
+                      <div className="w-16 h-16 rounded-full bg-orange-50 flex items-center justify-center mb-4">
+                        <PackageOpen size={30} className="text-orange-500" />
+                      </div>
 
-                        <h3 className="text-base font-semibold text-gray-800">
-                          No products found
-                        </h3>
+                      <h3 className="text-base font-semibold text-gray-800">
+                        No products found
+                      </h3>
 
-                        <p className="text-sm text-gray-500 mt-1">
-                          Try changing your search
-                          or filters.
-                        </p>
+                      <p className="text-sm text-gray-500 mt-1">
+                        Try changing your search or filters.
+                      </p>
 
-                        <button
-                          onClick={clearFilters}
-                          className="
+                      <button
+                        onClick={clearFilters}
+                        className="
                             mt-4
                             text-sm
                             text-orange-500
                             hover:text-orange-600
                             font-medium
                           "
-                        >
-                          Clear Filters
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                )}
+                      >
+                        Clear Filters
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              )}
 
               {/* PRODUCTS */}
               {!loading &&
-                currentProducts.map(
-                  (product, index) => {
-                    const image =
-                      getProductImage(product);
+                currentProducts.map((product, index) => {
+                  const image = getProductImage(product);
 
-                    const status =
-                      getProductStatus(product);
+                  const status = getProductStatus(product);
 
-                    const productId =
-                      product._id ||
-                      product.id;
+                  const productId = product._id || product.id;
 
-                    return (
-                      <tr
-                        key={productId || index}
-                        className="
+                  return (
+                    <tr
+                      key={productId || index}
+                      className="
                           border-b
                           border-gray-100
                           hover:bg-orange-50/30
                           transition
                         "
-                      >
-                        {/* NUMBER */}
-                        <td className="px-5 py-4 text-sm text-gray-700">
-                          {startIndex + index + 1}
-                        </td>
+                    >
+                      {/* NUMBER */}
+                      <td className="px-5 py-4 text-sm text-gray-700">
+                        {startIndex + index + 1}
+                      </td>
 
-                        {/* PRODUCT */}
-                        <td className="px-5 py-4">
-                          <div className="flex items-center gap-3">
-                            {/* IMAGE */}
-                            <div
-                              className="
+                      {/* PRODUCT */}
+                      <td className="px-5 py-4">
+                        <div className="flex items-center gap-3">
+                          {/* IMAGE */}
+                          <div
+                            className="
                                 w-11
                                 h-11
                                 rounded-lg
@@ -941,75 +846,66 @@ const renderPagination = () => {
                                 overflow-hidden
                                 flex-shrink-0
                               "
-                            >
-                              {image ? (
-                                <img
-                                  src={image}
-                                  alt={
-                                    product.productName ||
-                                    "Product"
-                                  }
-                                  className="
+                          >
+                            {image ? (
+                              <img
+                                src={image}
+                                alt={product.productName || "Product"}
+                                className="
                                     w-full
                                     h-full
                                     object-contain
                                   "
-                                  onError={(e) => {
-                                    e.currentTarget.style.display =
-                                      "none";
-                                  }}
-                                />
-                              ) : (
-                                <PackageOpen
-                                  size={20}
-                                  className="text-gray-300"
-                                />
-                              )}
-                            </div>
-
-                            {/* NAME */}
-                            <div className="min-w-0">
-                              <p className="text-sm font-medium text-gray-800 truncate max-w-[220px]">
-                                {product.productName ||
-                                  "Unnamed Product"}
-                              </p>
-
-                              <p className="text-xs text-gray-400 mt-0.5">
-                                SKU:{" "}
-                                {product.modelNumber ||
-                                  "N/A"}
-                              </p>
-                            </div>
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                              />
+                            ) : (
+                              <PackageOpen
+                                size={20}
+                                className="text-gray-300"
+                              />
+                            )}
                           </div>
-                        </td>
 
-                        {/* CATEGORY */}
-                        <td className="px-5 py-4 text-sm text-gray-600">
-                          {getCategoryName(product)}
-                        </td>
+                          {/* NAME */}
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-gray-800 truncate max-w-[220px]">
+                              {product.productName || "Unnamed Product"}
+                            </p>
 
-                        {/* BRAND */}
-                        <td className="px-5 py-4 text-sm text-gray-600">
-                          {getBrandName(product)}
-                        </td>
+                            <p className="text-xs text-gray-400 mt-0.5">
+                              SKU: {product.modelNumber || "N/A"}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
 
-                        {/* PRICE */}
-                        <td className="px-5 py-4 text-sm font-medium text-gray-700">
-                          {formatPrice(
-                            product.price
-                          )}
-                        </td>
+                      {/* CATEGORY */}
+                      <td className="px-5 py-4 text-sm text-gray-600">
+                        {getCategoryName(product)}
+                      </td>
 
-                        {/* STOCK */}
-                        <td className="px-5 py-4 text-sm text-gray-600">
-                          {product.stock ?? 0}
-                        </td>
+                      {/* BRAND */}
+                      <td className="px-5 py-4 text-sm text-gray-600">
+                        {getBrandName(product)}
+                      </td>
 
-                        {/* STATUS */}
-                        <td className="px-5 py-4">
-                          {status === "Active" ? (
-                            <span
-                              className="
+                      {/* PRICE */}
+                      <td className="px-5 py-4 text-sm font-medium text-gray-700">
+                        {formatPrice(product.price)}
+                      </td>
+
+                      {/* STOCK */}
+                      <td className="px-5 py-4 text-sm text-gray-600">
+                        {product.stock ?? 0}
+                      </td>
+
+                      {/* STATUS */}
+                      <td className="px-5 py-4">
+                        {status === "Active" ? (
+                          <span
+                            className="
                                 inline-flex
                                 items-center
                                 justify-center
@@ -1022,12 +918,12 @@ const renderPagination = () => {
                                 text-xs
                                 font-medium
                               "
-                            >
-                              Active
-                            </span>
-                          ) : (
-                            <span
-                              className="
+                          >
+                            Active
+                          </span>
+                        ) : (
+                          <span
+                            className="
                                 inline-flex
                                 items-center
                                 justify-center
@@ -1040,60 +936,45 @@ const renderPagination = () => {
                                 text-xs
                                 font-medium
                               "
-                            >
-                              In Active
-                            </span>
-                          )}
-                        </td>
+                          >
+                            In Active
+                          </span>
+                        )}
+                      </td>
 
-                        {/* ACTIONS */}
-                        <td className="px-5 py-4">
-                          <div className="flex items-center justify-center gap-4">
-                            {/* EDIT */}
-                            <button
-                              onClick={() =>
-                                handleEdit(
-                                  product
-                                )
-                              }
-                              title="Edit Product"
-                              className="
+                      {/* ACTIONS */}
+                      <td className="px-5 py-4">
+                        <div className="flex items-center justify-center gap-4">
+                          {/* EDIT */}
+                          <button
+                            onClick={() => handleEdit(product)}
+                            title="Edit Product"
+                            className="
                                 text-blue-500
                                 hover:text-blue-700
                                 transition
                               "
-                            >
-                              <Pencil
-                                size={17}
-                                strokeWidth={2}
-                              />
-                            </button>
+                          >
+                            <Pencil size={17} strokeWidth={2} />
+                          </button>
 
-                            {/* DELETE */}
-                            <button
-                              onClick={() =>
-                                setDeleteProduct(
-                                  product
-                                )
-                              }
-                              title="Delete Product"
-                              className="
+                          {/* DELETE */}
+                          <button
+                            onClick={() => setDeleteProduct(product)}
+                            title="Delete Product"
+                            className="
                                 text-red-500
                                 hover:text-red-700
                                 transition
                               "
-                            >
-                              <Trash2
-                                size={17}
-                                strokeWidth={2}
-                              />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  }
-                )}
+                          >
+                            <Trash2 size={17} strokeWidth={2} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
             </tbody>
           </table>
         </div>
@@ -1102,10 +983,9 @@ const renderPagination = () => {
         {/* FOOTER / PAGINATION */}
         {/* ----------------------------------------- */}
 
-        {!loading &&
-          filteredProducts.length > 0 && (
-            <div
-              className="
+        {!loading && filteredProducts.length > 0 && (
+          <div
+            className="
                 px-5
                 py-4
                 border-t
@@ -1117,38 +997,30 @@ const renderPagination = () => {
                 sm:justify-between
                 gap-4
               "
-            >
-              {/* RESULT COUNT */}
-              <p className="text-sm text-gray-500">
-                Showing{" "}
-                <span className="font-medium text-gray-700">
-                  {startIndex + 1}
-                </span>{" "}
-                to{" "}
-                <span className="font-medium text-gray-700">
-                  {Math.min(
-                    endIndex,
-                    filteredProducts.length
-                  )}
-                </span>{" "}
-                of{" "}
-                <span className="font-medium text-gray-700">
-                  {filteredProducts.length}
-                </span>{" "}
-                products
-              </p>
+          >
+            {/* RESULT COUNT */}
+            <p className="text-sm text-gray-500">
+              Showing{" "}
+              <span className="font-medium text-gray-700">
+                {startIndex + 1}
+              </span>{" "}
+              to{" "}
+              <span className="font-medium text-gray-700">
+                {Math.min(endIndex, filteredProducts.length)}
+              </span>{" "}
+              of{" "}
+              <span className="font-medium text-gray-700">
+                {filteredProducts.length}
+              </span>{" "}
+              products
+            </p>
 
-              {/* PAGINATION */}
-              <div className="flex items-center gap-2">
-                <button
-                  disabled={currentPage === 1}
-                  onClick={() =>
-                    setCurrentPage(
-                      (prev) =>
-                        Math.max(prev - 1, 1)
-                    )
-                  }
-                  className="
+            {/* PAGINATION */}
+            <div className="flex items-center gap-2">
+              <button
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                className="
                     w-9
                     h-9
                     rounded-lg
@@ -1163,26 +1035,18 @@ const renderPagination = () => {
                     disabled:opacity-40
                     disabled:cursor-not-allowed
                   "
-                >
-                  ‹
-                </button>
+              >
+                ‹
+              </button>
 
-                {renderPagination()}
+              {renderPagination()}
 
-                <button
-                  disabled={
-                    currentPage === totalPages
-                  }
-                  onClick={() =>
-                    setCurrentPage(
-                      (prev) =>
-                        Math.min(
-                          prev + 1,
-                          totalPages
-                        )
-                    )
-                  }
-                  className="
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() =>
+                  setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                }
+                className="
                     w-9
                     h-9
                     rounded-lg
@@ -1197,12 +1061,12 @@ const renderPagination = () => {
                     disabled:opacity-40
                     disabled:cursor-not-allowed
                   "
-                >
-                  ›
-                </button>
-              </div>
+              >
+                ›
+              </button>
             </div>
-          )}
+          </div>
+        )}
       </div>
 
       {/* ------------------------------------------- */}
@@ -1246,16 +1110,11 @@ const renderPagination = () => {
                     justify-center
                   "
                 >
-                  <AlertTriangle
-                    size={24}
-                    className="text-red-500"
-                  />
+                  <AlertTriangle size={24} className="text-red-500" />
                 </div>
 
                 <button
-                  onClick={() =>
-                    setDeleteProduct(null)
-                  }
+                  onClick={() => setDeleteProduct(null)}
                   className="
                     text-gray-400
                     hover:text-gray-600
@@ -1272,8 +1131,7 @@ const renderPagination = () => {
               <p className="text-sm text-gray-500 mt-2 leading-6">
                 Are you sure you want to delete{" "}
                 <span className="font-medium text-gray-800">
-                  {deleteProduct.productName ||
-                    "this product"}
+                  {deleteProduct.productName || "this product"}
                 </span>
                 ? This action cannot be undone.
               </p>
@@ -1283,9 +1141,7 @@ const renderPagination = () => {
             <div className="px-6 py-5 mt-2 flex justify-end gap-3">
               <button
                 disabled={deleting}
-                onClick={() =>
-                  setDeleteProduct(null)
-                }
+                onClick={() => setDeleteProduct(null)}
                 className="
                   px-5
                   py-2.5
@@ -1317,9 +1173,7 @@ const renderPagination = () => {
                   disabled:opacity-50
                 "
               >
-                {deleting
-                  ? "Deleting..."
-                  : "Delete Product"}
+                {deleting ? "Deleting..." : "Delete Product"}
               </button>
             </div>
           </div>
