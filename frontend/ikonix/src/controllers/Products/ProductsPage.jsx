@@ -236,7 +236,7 @@ export default function ProductsPage() {
     setSelectedBrands([]);
     setSelectedPrices([]);
     setAvailability("All");
-    setSortBy("newest");
+    setSortBy("name");
     setSearch("");
     window.history.replaceState({}, "", "/products/page");
   };
@@ -247,7 +247,7 @@ export default function ProductsPage() {
     <button
       type="button"
       onClick={() => toggleSection(key)}
-      className="flex w-full items-center justify-between py-2 text-left text-[18px] font-extrabold text-[#e85d04]"
+      className="flex w-full items-center justify-between py-2 text-left text-[14px] font-extrabold text-[#e85d04]"
     >
       {label}
       <ChevronDown

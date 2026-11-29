@@ -149,7 +149,6 @@ const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api"
             h-8
             border-4
             border-orange-100
-            
             rounded-full
             animate-spin
           "
@@ -167,7 +166,7 @@ const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api"
 
       <div
         className="
-          max-w-7xl
+          max-w-[1350px]
           mx-auto
           px-5
           sm:px-8
@@ -208,7 +207,7 @@ const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api"
 
       <section
         className="
-          max-w-7xl
+          max-w-[1350px]
           mx-auto
           px-5
           sm:px-8
@@ -317,7 +316,7 @@ const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api"
 
       <section
         className="
-          max-w-7xl
+          max-w-[1350px]
           mx-auto
           px-5
           sm:px-8
@@ -418,12 +417,10 @@ const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api"
 
       <section
         className="
-          max-w-7xl
+          max-w-[1350px]
           mx-auto
-          px-5
-          sm:px-8
-          lg:px-10
-          pb-14
+          p-3
+          bg-gray-50
         "
       >
         {filteredProducts.length === 0 ? (
@@ -465,8 +462,8 @@ const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api"
             className="
               grid
               grid-cols-2
-              sm:grid-cols-3
-              md:grid-cols-4
+              sm:grid-cols-4
+              md:grid-cols-5
               gap-5
             "
           >
@@ -555,6 +552,19 @@ const API_BASE_URL = "https://ikonix-backend-sandy.vercel.app/api"
                       Model: {product.modelNumber}
                     </p>
                   )}
+                 
+                          <p
+                          className={`mt-1 flex items-center gap-1 text-[10px] sm:text-xs ${Number(product.stock) > 0 ? "text-green-600" : "text-red-500"}`}
+                        >
+                          <span className="flex items-center gap-1 px-2 py-1 bg-green-100/60 rounded-full">
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${Number(product.stock) > 0 ? "bg-green-500" : "bg-orange-500"}`}
+                            />
+                            {Number(product.stock) > 0
+                              ? "In Stock"
+                              : "Direct Enquiry"}
+                          </span>
+                        </p>
 
                   <p
                     className="

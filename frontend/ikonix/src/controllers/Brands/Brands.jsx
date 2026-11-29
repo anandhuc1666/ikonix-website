@@ -92,7 +92,7 @@ function Brands() {
 
       <div
         className="
-          max-w-7xl
+          max-w-[1350px]
           mx-auto
           px-5
           sm:px-8
@@ -133,7 +133,7 @@ function Brands() {
 
       <section
         className="
-          max-w-7xl
+          max-w-[1350px]
           mx-auto
           px-5
           sm:px-8
@@ -247,7 +247,7 @@ function Brands() {
 
       <section
         className="
-          max-w-7xl
+          max-w-[1350px]
           mx-auto
           px-5
           sm:px-8
@@ -298,7 +298,6 @@ function Brands() {
                 w-8
                 h-8
                 border-4
-
                 rounded-full
                 animate-spin
               "
@@ -356,10 +355,11 @@ function Brands() {
             className="
                 grid
                 grid-cols-2
-                sm:grid-cols-3
-                md:grid-cols-4
+                sm:grid-cols-4
+                md:grid-cols-5
                 gap-5
                 md:gap-6
+                bg-gray-50 p-2
               "
           >
             {filteredBrands.map((brand) => (
@@ -385,6 +385,7 @@ function Brands() {
                       duration-300
                       hover:-translate-y-1
                       hover:shadow-md
+                      
                     "
               >
                 {/* LOGO */}
@@ -403,7 +404,7 @@ function Brands() {
                       src={brand.Image}
                       alt={brand.brandName || "Brand"}
                       className="
-                            max-w-[150px]
+                            sm:max-w-[150px]
                             max-h-[75px]
                             w-auto
                             h-auto

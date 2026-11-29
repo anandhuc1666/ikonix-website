@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { useParams, Link } from "react-router-dom";
 import { ArrowRight, Search, Package, Loader2, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 const API = "https://ikonix-backend-sandy.vercel.app/api";
 // const API = "http://localhost:5000/api";
@@ -118,6 +119,13 @@ const getStackNumber = (product) => {
 
 const getProductPrice = (product) =>
   product.price ?? product.productPrice ?? product.salePrice ?? null;
+
+// WHATSAPP ENQUIRY
+const whatsappNumber = "918111856618";
+
+// const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+//       `Hello IKONIX, I am interested in your products. Please provide more information.`
+//     )}`
 
 // ==========================================
 // PRODUCT CARD
@@ -399,7 +407,7 @@ function CategorieProducts() {
   return (
     <main className="min-h-screen bg-white pt-20">
       {/* CATEGORY HEADER */}
-      <section className="bg-orange-50 px-4 py-12">
+      <section className="bg-orange-50 px-4 py-12 ">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-widest text-orange-600">
             IKONIX / Categories
@@ -420,7 +428,7 @@ function CategorieProducts() {
       </section>
 
       {/* CATEGORY PRODUCTS */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-[1350px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">
@@ -460,7 +468,7 @@ function CategorieProducts() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-1 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-3 p-2 lg:grid-cols-4 xl:grid-cols-5 bg-gray-50">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product._id}
@@ -680,27 +688,51 @@ function CategorieProducts() {
                 </div>
 
                 {/* CLOSE BUTTON */}
-                <a
-                  href={`mailto:info@ikonixinstruments.com?subject=${encodeURIComponent(
-                    `Product Enquiry - ${getProductName(selectedProduct)}`,
-                  )}&body=${encodeURIComponent(
-                    `Hello IKONIX Team,
-
-I would like to enquire about the following product:
-
-Product: ${getProductName(selectedProduct)}
-Brand: ${getBrandName(selectedProduct)}
-
-Please share more details and pricing.
-
-Thank you.`,
-                  )}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#e85d04] px-6 py-3.5 font-semibold
+                <div className="flex gap-2">
+                  <a
+                    href={`mailto:info@ikonixinstruments.com?subject=${encodeURIComponent(
+                      `Product Enquiry - ${getProductName(selectedProduct)}`,
+                    )}&body=${encodeURIComponent(
+                      `Hello IKONIX Team, I would like to enquire about the following product: Product: ${getProductName(selectedProduct)}
+                       Brand: ${getBrandName(selectedProduct)} Please share more details and pricing. Thank you.`,
+                    )}`}
+                    className="flex w-fullitems-center justify-center gap-2 rounded-xl bg-[#e85d04] px-6 py-3.5 font-semibold
                    text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-700"
-                >
-                  <icon name="mail" size="lg" />
-                  <span className="text-2xl">📧</span> Send Product Enquiry
-                </a>
+                  >
+                    <icon name="mail" size="lg" />
+                    <span className="text-2xl">📧</span> Send Product Enquiry
+                  </a>
+                  {/* WHATSAPP */}
+                  <a
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                      `Hello IKONIX, I am interested in ${getProductName(selectedProduct)}${
+                        getModelNumber(selectedProduct)
+                          ? ` (${getModelNumber(selectedProduct)})`
+                          : ""
+                      }. Please provide more information.`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="
+                    inline-flex
+                    items-center
+                    justify-center
+                    gap-2
+                    px-6
+                    py-3
+                    rounded-md
+                    bg-[#e85d04]
+                    text-white
+                    text-xs
+                    font-medium
+                    hover:bg-orange-500
+                    transition
+                  "
+                  >
+                    <FaWhatsapp size={16} className="text-2xl" />
+                    Enquiry Now
+                  </a>
+                </div>
               </div>
             </div>
           </div>

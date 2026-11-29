@@ -593,36 +593,37 @@ function ProductDetails() {
                 {product.brandName && (
                   <div className="flex items-center gap-2 text-sm">
                     <span className="font-bold text-black">Brand:</span>
-                   <div className="
+                    <div
+                      className="
                    sm:flex sm:ml-20
-                   ">
-                    {(() => {
-                      const matchedBrand = Brand.find(
-                        (brand) =>
-                          brand.brandName?.trim().toLowerCase() ===
-                          product.brandName?.trim().toLowerCase(),
-                      );
+                   "
+                    >
+                      {(() => {
+                        const matchedBrand = Brand.find(
+                          (brand) =>
+                            brand.brandName?.trim().toLowerCase() ===
+                            product.brandName?.trim().toLowerCase(),
+                        );
 
-                      return matchedBrand ? (
-                        <div className="flex items-center gap-8">
-                          <span
-                            className="font-bold uppercase"
-                            style={{ color: colorCode }}
-                          >
-                            {matchedBrand.brandName}
-                          </span>
-                          <img
-                            src={matchedBrand.Image}
-                            alt={matchedBrand.brandName}
-                            className="h-10 w-20 object-contain border border-gray-200 rounded-md p-1"
-                          />
-                        </div>
-                      ) : (
-                        <span className="text-red-500">Brand not found</span>
-                      );
-                    })()}
-                   </div>
-                    
+                        return matchedBrand ? (
+                          <div className="flex items-center gap-8">
+                            <span
+                              className="font-bold uppercase"
+                              style={{ color: colorCode }}
+                            >
+                              {matchedBrand.brandName}
+                            </span>
+                            <img
+                              src={matchedBrand.Image}
+                              alt={matchedBrand.brandName}
+                              className="h-10 w-20 object-contain border border-gray-200 rounded-md p-1"
+                            />
+                          </div>
+                        ) : (
+                          <span className="text-red-500">Brand not found</span>
+                        );
+                      })()}
+                    </div>
                   </div>
                 )}
 
@@ -1626,7 +1627,16 @@ function ProductCard({ product, isCurrentProduct = false }) {
             {product.modelNumber}
           </p>
         )}
-
+        <p
+          className={`mt-1 flex items-center gap-1 text-[10px] sm:text-xs ${Number(product.stock) > 0 ? "text-green-600" : "text-red-500"}`}
+        >
+          <span className="flex items-center gap-1 px-2 py-1 bg-green-100/60 rounded-full">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${Number(product.stock) > 0 ? "bg-green-500" : "bg-orange-500"}`}
+            />
+            {Number(product.stock) > 0 ? "In Stock" : "Direct Enquiry"}
+          </span>
+        </p>
         <p
           className="
             mt-2
@@ -1636,7 +1646,7 @@ function ProductCard({ product, isCurrentProduct = false }) {
             text-[#e85d04]
           "
         >
-          ₹ {Number(product.price || 0).toLocaleString("en-AE")}
+          ₹ {Number(product.price || 0).toLocaleString("IND")}
         </p>
       </div>
     </Link>
